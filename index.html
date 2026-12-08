@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101b16">
+  <meta name="description" content="Fresh Lunch à Ngoa-Ékélé, Yaoundé : cuisine camerounaise, grillades, pizzas, burgers et shawarmas. Commandez ou retrouvez-nous à l'immeuble Novelas.">
+  <title>Fresh Lunch — Le goût du vrai plaisir | Yaoundé</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink:#142019; --forest:#183d2c; --green:#246b45; --lime:#d7f36a;
+      --cream:#fbf8ef; --paper:#fffdf8; --muted:#68736b; --orange:#ef8b3d;
+      --line:rgba(20,32,25,.12); --shadow:0 24px 70px rgba(20,32,25,.12);
+      --serif:'Playfair Display',Georgia,serif; --sans:'DM Sans',Arial,sans-serif;
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);line-height:1.6}
+    a{color:inherit;text-decoration:none} img{display:block;width:100%;object-fit:cover} button{font:inherit}
+    .wrap{width:min(1160px,calc(100% - 44px));margin:auto}
+    .topline{background:var(--forest);color:#eaf2e9;font-size:12px;letter-spacing:.04em}
+    .topline .wrap{display:flex;justify-content:space-between;gap:16px;padding:9px 0}
+    .topline strong{color:var(--lime);font-weight:700}
+    header{position:sticky;top:0;z-index:20;background:rgba(251,248,239,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    .nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+    .brand{display:flex;align-items:center;gap:11px;min-width:190px}
+    .brand svg{width:48px;height:48px;flex:none}
+    .brand-name{font-weight:800;letter-spacing:.12em;font-size:17px;line-height:1}
+    .brand-name span{display:block;color:var(--green);font-size:9px;letter-spacing:.28em;margin-top:6px}
+    .links{display:flex;align-items:center;gap:28px;font-size:13px;font-weight:700;color:#435047}
+    .links a:hover{color:var(--green)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 21px;border-radius:999px;font-size:13px;font-weight:800;border:0;cursor:pointer;transition:.2s ease}
+    .btn:hover{transform:translateY(-2px);filter:brightness(1.04)}
+    .btn-dark{background:var(--forest);color:white;box-shadow:0 9px 22px rgba(24,61,44,.18)}
+    .btn-lime{background:var(--lime);color:var(--ink)}
+    .btn-outline{border:1px solid rgba(255,255,255,.5);color:white;background:rgba(255,255,255,.08)}
+    .menu-toggle{display:none;background:none;border:0;font-size:25px;color:var(--ink)}
+    .hero{position:relative;overflow:hidden;background:#10251b;color:white;min-height:650px;display:flex;align-items:center}
+    .hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,24,16,.94) 0%,rgba(8,24,16,.78) 42%,rgba(8,24,16,.16) 100%),url('https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=2000&q=88') center/cover}
+    .hero:after{content:"";position:absolute;width:440px;height:440px;border:1px solid rgba(215,243,106,.22);border-radius:50%;right:-120px;bottom:-250px;box-shadow:0 0 0 45px rgba(215,243,106,.04),0 0 0 90px rgba(215,243,106,.03)}
+    .hero-content{position:relative;z-index:1;padding:100px 0;max-width:650px}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--lime);font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:800}
+    .eyebrow:before{content:"";width:28px;height:2px;background:var(--lime)}
+    h1,h2,h3,p{margin-top:0} h1{font:800 clamp(48px,7vw,82px)/1.02 var(--serif);letter-spacing:-.04em;margin:22px 0}
+    h1 em{color:var(--lime);font-style:normal}
+    .hero p{max-width:490px;color:rgba(255,255,255,.8);font-size:16px;line-height:1.8}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+    .hero-meta{display:flex;gap:24px;flex-wrap:wrap;margin-top:55px;color:rgba(255,255,255,.75);font-size:12px}
+    .hero-meta b{color:white;display:block;font-size:14px;margin-bottom:3px}
+    .hero-meta span{display:block}
+    .section{padding:100px 0}.section-white{background:var(--paper)}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:42px}
+    .kicker{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--green);font-weight:800}
+    h2{font:700 clamp(34px,4.5vw,52px)/1.12 var(--serif);letter-spacing:-.03em;margin:12px 0 0}
+    .section-head p{max-width:390px;color:var(--muted);font-size:14px;margin:0}
+    .intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+    .intro-photo{position:relative}
+    .intro-photo img{height:500px;border-radius:8px 110px 8px 8px}
+    .photo-tag{position:absolute;bottom:24px;left:-24px;background:var(--lime);padding:18px 22px;border-radius:4px;font-weight:800;font-size:13px;box-shadow:var(--shadow)}
+    .intro-copy p{color:var(--muted);font-size:15px;line-height:1.9}
+    .ticks{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:28px 0}
+    .tick{font-size:13px;font-weight:700;display:flex;gap:9px;align-items:center}
+    .tick i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#e9f2dc;color:var(--green);font-style:normal}
+    .menu-section{background:#f0eee4}
+    .menu-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+    .tab{border:1px solid var(--line);padding:10px 17px;border-radius:999px;background:transparent;color:#536057;font-weight:700;font-size:12px;cursor:pointer}
+    .tab.active,.tab:hover{background:var(--forest);color:white;border-color:var(--forest)}
+    .food-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .food-card{background:var(--paper);border-radius:8px;overflow:hidden;box-shadow:0 8px 30px rgba(20,32,25,.05);transition:.25s}
+    .food-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+    .food-card img{height:205px}
+    .food-info{padding:19px 20px 21px}
+    .food-info small{color:var(--green);font-size:10px;letter-spacing:.13em;text-transform:uppercase;font-weight:800}
+    .food-info h3{font:700 21px var(--serif);margin:6px 0}
+    .food-info p{color:var(--muted);font-size:12px;margin:0;min-height:38px}
+    .price{display:inline-block;margin-top:12px;color:var(--forest);font-weight:800;font-size:13px}
+    .price-note{font-size:11px;color:var(--muted);margin-top:18px}
+    .feature-band{background:var(--forest);color:white;padding:70px 0}
+    .feature-row{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+    .feature{border-left:1px solid rgba(255,255,255,.2);padding-left:24px}
+    .feature:first-child{border:0;padding-left:0}
+    .feature .symbol{font-size:27px;color:var(--lime)}
+    .feature h3{font:700 22px var(--serif);margin:12px 0 7px}
+    .feature p{font-size:13px;color:rgba(255,255,255,.68);margin:0;max-width:280px}
+    .gallery{display:grid;grid-template-columns:1.2fr .8fr .8fr;grid-template-rows:220px 220px;gap:14px}
+    .gallery img{height:100%;border-radius:6px}
+    .gallery img:first-child{grid-row:span 2}
+    .gallery img:last-child{grid-column:span 2}
+    .visit-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:stretch}
+    .visit-card{background:var(--forest);color:white;border-radius:8px;padding:38px}
+    .visit-card h2{font-size:38px;margin-bottom:25px}
+    .detail{display:flex;gap:14px;margin:20px 0;color:rgba(255,255,255,.78);font-size:13px}
+    .detail b{display:block;color:white;margin-bottom:3px}
+    .detail .ico{width:34px;height:34px;border-radius:50%;background:rgba(215,243,106,.13);color:var(--lime);display:grid;place-items:center;flex:none}
+    .map{min-height:490px;border:0;width:100%;height:100%;border-radius:8px;filter:saturate(.8)}
+    .rating-strip{display:flex;align-items:center;gap:18px;margin-top:26px;padding-top:24px;border-top:1px solid rgba(255,255,255,.17)}
+    .stars{color:var(--lime);letter-spacing:3px;font-size:17px}
+    .rating-strip small{color:rgba(255,255,255,.68);font-size:11px}
+    .cta{background:var(--lime);padding:72px 0}
+    .cta-row{display:flex;align-items:center;justify-content:space-between;gap:25px}
+    .cta h2{font-size:clamp(32px,4vw,48px);max-width:600px}
+    .cta p{margin:10px 0 0;color:#46533e;font-size:14px}
+    footer{background:#101b16;color:white;padding:45px 0 25px}
+    .footer-top{display:flex;justify-content:space-between;gap:30px;align-items:center;padding-bottom:35px;border-bottom:1px solid rgba(255,255,255,.14)}
+    footer .brand-name{color:white} footer .brand-name span{color:var(--lime)}
+    .footer-links{display:flex;gap:22px;flex-wrap:wrap;color:rgba(255,255,255,.7);font-size:12px}
+    .copyright{display:flex;justify-content:space-between;gap:20px;color:rgba(255,255,255,.45);font-size:11px;padding-top:22px}
+    .floating-wa{position:fixed;right:22px;bottom:22px;z-index:30;background:#20bd68;color:white;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.22);font-size:25px}
+    .hidden{display:none!important}
+    @media(max-width:850px){.links{gap:15px}.links a{font-size:12px}.intro-grid{gap:35px}.visit-grid{grid-template-columns:1fr}.map{min-height:360px}}
+    @media(max-width:680px){
+      .wrap{width:min(100% - 32px,560px)}.topline .wrap{justify-content:center;text-align:center}.topline .wrap span:last-child{display:none}
+      .nav{height:70px}.menu-toggle{display:block}.links{display:none;position:absolute;top:70px;left:0;right:0;background:var(--cream);padding:20px 24px 25px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}
+      .links.open{display:flex}.nav>.btn{display:none}
+      .hero{min-height:620px}.hero:before{background:linear-gradient(90deg,rgba(8,24,16,.92),rgba(8,24,16,.62)),url('https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1200&q=85') center/cover}
+      .hero-content{padding:80px 0}.hero-meta{margin-top:38px;gap:18px}.section{padding:72px 0}.section-head{display:block}.section-head p{margin-top:17px}
+      .intro-grid{grid-template-columns:1fr}.intro-photo img{height:340px}.photo-tag{left:12px}.ticks{gap:12px}
+      .food-grid{grid-template-columns:1fr 1fr;gap:12px}.food-card img{height:145px}.food-info{padding:14px}.food-info h3{font-size:17px}.food-info p{font-size:11px}
+      .feature-row{grid-template-columns:1fr;gap:25px}.feature,.feature:first-child{padding-left:18px;border-left:1px solid rgba(255,255,255,.2)}
+      .gallery{grid-template-columns:1fr 1fr;grid-template-rows:170px 170px 170px}.gallery img:first-child{grid-row:auto;grid-column:span 2}.gallery img:last-child{grid-column:span 2}
+      .visit-card{padding:27px}.visit-card h2{font-size:32px}.cta-row{display:block}.cta .btn{margin-top:24px}
+      .footer-top,.copyright{display:block}.footer-links{margin-top:25px}.copyright span{display:block;margin-top:8px}
+    }
+    @media(max-width:390px){.food-grid{grid-template-columns:1fr}.food-card img{height:190px}.hero-actions .btn{width:100%}}
+  </style>
+</head>
+<body>
+  <div class="topline"><div class="wrap"><span>Une cuisine généreuse, des saveurs qui rassemblent</span><span><strong>YAOUNDÉ · NGOA-ÉKÉLÉ</strong></span></div></div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#accueil" aria-label="Fresh Lunch accueil">
+        <svg viewBox="0 0 64 64" role="img" aria-label="Logo Fresh Lunch"><circle cx="32" cy="32" r="29" fill="#183d2c"/><path d="M13 36c0-10.5 8.5-19 19-19s19 8.5 19 19" fill="none" stroke="#d7f36a" stroke-width="3.2" stroke-linecap="round"/><path d="M16 38h32c0 8-6.7 13-16 13s-16-5-16-13Z" fill="#ef8b3d"/><path d="M18 34h28M22 29h20" stroke="#fffdf8" stroke-width="2.5" stroke-linecap="round"/><path d="M32 9c-4 4-4 7 0 10 4-3 4-6 0-10Z" fill="#d7f36a"/></svg>
+        <span class="brand-name">FRESH LUNCH<span>LE GOÛT DU BONHEUR</span></span>
+      </a>
+      <nav class="links" id="navLinks">
+        <a href="#histoire">Notre maison</a><a href="#menu">La carte</a><a href="#galerie">Galerie</a><a href="#contact">Nous trouver</a>
+      </nav>
+      <a class="btn btn-dark" href="https://wa.me/237699990190?text=Bonjour%20Fresh%20Lunch%2C%20je%20souhaite%20passer%20une%20commande." target="_blank" rel="noopener">Commander <span>↗</span></a>
+      <button class="menu-toggle" aria-label="Ouvrir le menu" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="wrap"><div class="hero-content">
+        <div class="eyebrow">Bienvenue chez Fresh Lunch</div>
+        <h1>Le plaisir de<br>bien manger.<br><em>Tout simplement.</em></h1>
+        <p>Des saveurs camerounaises, des incontournables gourmands et une belle envie de partager. Installez-vous, choisissez vos envies : on s'occupe du goût.</p>
+        <div class="hero-actions">
+          <a class="btn btn-lime" href="#menu">Découvrir la carte <span>↓</span></a>
+          <a class="btn btn-outline" href="https://wa.me/237699990190?text=Bonjour%20Fresh%20Lunch%2C%20je%20souhaite%20commander." target="_blank" rel="noopener">Commander sur WhatsApp ↗</a>
+        </div>
+        <div class="hero-meta">
+          <div><b>100% plaisir</b><span>Du local aux classiques</span></div>
+          <div><b>Ngoa-Ékélé</b><span>Yaoundé, Cameroun</span></div>
+          <div><b>À emporter</b><span>Contactez-nous pour commander</span></div>
+        </div>
+      </div></div>
+    </section>
+
+    <section class="section section-white" id="histoire">
+      <div class="wrap intro-grid">
+        <div class="intro-photo">
+          <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1100&q=85" alt="Table généreuse de cuisine fraîche et colorée" loading="lazy">
+          <div class="photo-tag">Du goût. Du partage. Du plaisir.</div>
+        </div>
+        <div class="intro-copy">
+          <div class="kicker">Notre maison</div>
+          <h2>Une table pour toutes vos envies.</h2>
+          <p>À Fresh Lunch, retrouvez une cuisine qui fait la part belle aux saveurs du Cameroun et aux plaisirs gourmands d'ailleurs. Des plats traditionnels aux grillades, en passant par les pizzas et les shawarmas, chacun trouve son bonheur.</p>
+          <p>Dans une ambiance conviviale à Ngoa-Ékélé, Fresh Lunch vous accueille pour une pause déjeuner, un dîner entre proches ou un repas à emporter.</p>
+          <div class="ticks">
+            <div class="tick"><i>✓</i> Cuisine camerounaise</div>
+            <div class="tick"><i>✓</i> Grillades & spécialités</div>
+            <div class="tick"><i>✓</i> Pizzas & fast-food</div>
+            <div class="tick"><i>✓</i> Commandes & livraison à confirmer</div>
+          </div>
+          <a class="btn btn-dark" href="#contact">Préparer ma visite ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section menu-section" id="menu">
+      <div class="wrap">
+        <div class="section-head"><div><div class="kicker">À découvrir</div><h2>La gourmandise<br>à votre façon.</h2></div><p>Une sélection de spécialités mentionnées dans les présentations publiques de Fresh Lunch. La disponibilité varie selon le jour : contactez le restaurant pour confirmer votre commande.</p></div>
+        <div class="menu-tabs" role="group" aria-label="Filtrer les plats">
+          <button class="tab active" data-filter="all">Tout voir</button><button class="tab" data-filter="local">Saveurs locales</button><button class="tab" data-filter="grill">Grillades</button><button class="tab" data-filter="fast">Fast-food</button>
+        </div>
+        <div class="food-grid">
+          <article class="food-card" data-kind="local"><img src="https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=800&q=85" alt="Plat mijoté généreux" loading="lazy"><div class="food-info"><small>Saveurs locales</small><h3>Ndolé & accompagnements</h3><p>Un grand classique camerounais à savourer.</p></div></article>
+          <article class="food-card" data-kind="local"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=85" alt="Cuisine traditionnelle colorée" loading="lazy"><div class="food-info"><small>Saveurs locales</small><h3>Éru & Okok</h3><p>Des recettes traditionnelles pleines de caractère.</p></div></article>
+          <article class="food-card" data-kind="grill"><img src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=800&q=85" alt="Poulet grillé" loading="lazy"><div class="food-info"><small>Grillades</small><h3>Poulet braisé</h3><p>Une envie de grillades ? Demandez les disponibilités.</p></div></article>
+          <article class="food-card" data-kind="grill"><img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=800&q=85" alt="Poisson grillé et garniture" loading="lazy"><div class="food-info"><small>Grillades</small><h3>Poisson & attiéké</h3><p>Une association généreuse et savoureuse.</p><span class="price">À partir de 4 000 FCFA*</span></div></article>
+          <article class="food-card" data-kind="fast"><img src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=800&q=85" alt="Sandwich shawarma" loading="lazy"><div class="food-info"><small>Sur le pouce</small><h3>Shawarma</h3><p>Le plaisir gourmand à emporter.</p><span class="price">Méga shawarma : env. 2 000 FCFA*</span></div></article>
+          <article class="food-card" data-kind="fast"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=85" alt="Pizza fraîchement préparée" loading="lazy"><div class="food-info"><small>Sur le pouce</small><h3>Pizza & burgers</h3><p>Les classiques pour toutes les envies.</p></div></article>
+          <article class="food-card" data-kind="grill"><img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=800&q=85" alt="Poulet pané croustillant" loading="lazy"><div class="food-info"><small>Gourmand</small><h3>Poulet pané</h3><p>Une option croustillante et généreuse.</p><span class="price">Env. 4 000 FCFA*</span></div></article>
+          <article class="food-card" data-kind="local"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&q=85" alt="Assiette de plat cuisiné" loading="lazy"><div class="food-info"><small>Saveurs locales</small><h3>Poulet DG</h3><p>Une spécialité camerounaise appréciée.</p></div></article>
+          <article class="food-card" data-kind="local"><img src="https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=800&q=85" alt="Ingrédients frais et colorés" loading="lazy"><div class="food-info"><small>Fraîcheur</small><h3>Salades & accompagnements</h3><p>Pour compléter votre repas selon vos envies.</p></div></article>
+        </div>
+        <p class="price-note">* Prix promotionnels relevés dans d'anciennes publications en ligne, affichés à titre indicatif et à confirmer directement auprès du restaurant. Cette carte est une présentation, pas un menu officiel exhaustif.</p>
+      </div>
+    </section>
+
+    <section class="feature-band">
+      <div class="wrap feature-row">
+        <div class="feature"><div class="symbol">✦</div><h3>Des envies variées</h3><p>Spécialités camerounaises, plats cuisinés, grillades et restauration rapide.</p></div>
+        <div class="feature"><div class="symbol">⌖</div><h3>Facile à retrouver</h3><p>Au cœur de Ngoa-Ékélé, près de l'ENSPT et de la Cité des Nations.</p></div>
+        <div class="feature"><div class="symbol">♡</div><h3>À partager</h3><p>Un repas entre amis, en famille ou une pause gourmande dans la journée.</p></div>
+      </div>
+    </section>
+
+    <section class="section section-white" id="galerie">
+      <div class="wrap">
+        <div class="section-head"><div><div class="kicker">Un avant-goût</div><h2>La gourmandise<br>en images.</h2></div><p>Quelques visuels d'ambiance et d'inspiration culinaire. Ils illustrent les styles de plats proposés et ne sont pas garantis comme des photos prises dans le restaurant.</p></div>
+        <div class="gallery">
+          <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1000&q=85" alt="Assortiment de plats colorés" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1529193591184-b1d58069ecdd?auto=format&fit=crop&w=700&q=85" alt="Grillades" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=85" alt="Pizza" loading="lazy">
+          <img src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=1000&q=85" alt="Shawarma" loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="wrap">
+        <div class="section-head"><div><div class="kicker">On vous attend</div><h2>Votre prochaine pause<br>gourmande est ici.</h2></div><p>Appelez pour vérifier les horaires du jour, connaître les plats disponibles ou préparer une commande.</p></div>
+        <div class="visit-grid">
+          <div class="visit-card">
+            <div class="kicker" style="color:var(--lime)">Fresh Lunch · Yaoundé</div>
+            <h2>Venez nous<br>rendre visite.</h2>
+            <div class="detail"><div class="ico">⌖</div><div><b>Notre adresse</b>Ngoa-Ékélé, descente de l'ENSPT,<br>en face de la Cité des Nations,<br>immeuble Novelas, Yaoundé.</div></div>
+            <div class="detail"><div class="ico">☎</div><div><b>Téléphone</b><a href="tel:+237699990190">+237 6 99 99 01 90</a></div></div>
+            <div class="detail"><div class="ico">◷</div><div><b>Horaires publiés</b>Tous les jours : 08h00 – 22h30<br><small style="color:rgba(255,255,255,.55)">À confirmer par téléphone avant le déplacement.</small></div></div>
+            <div class="detail"><div class="ico">↗</div><div><b>Commander / réserver</b><a href="https://wa.me/237699990190?text=Bonjour%20Fresh%20Lunch%2C%20je%20souhaite%20avoir%20des%20informations." target="_blank" rel="noopener">Écrire sur WhatsApp</a></div></div>
+            <div class="rating-strip"><div class="stars">★★★★★</div><div><b>4,7 / 5</b><br><small>Note Google affichée dans les résultats consultés · environ 65 avis</small></div></div>
+            <a class="btn btn-lime" style="margin-top:25px;width:100%" href="https://www.google.com/maps/dir/?api=1&destination=Fresh+Lunch%2C+Ngoa-Ekele%2C+Yaounde%2C+Cameroon" target="_blank" rel="noopener">Obtenir l'itinéraire Google Maps ↗</a>
+          </div>
+          <iframe class="map" title="Carte Google Maps pour Fresh Lunch à Ngoa-Ékélé" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Fresh%20Lunch%2C%20Ngoa-Ekele%2C%20Yaounde%2C%20Cameroon&t=&z=16&ie=UTF8&iwloc=&output=embed"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="wrap cta-row"><div><div class="kicker">Une petite faim ?</div><h2>Faites-vous plaisir aujourd'hui.</h2><p>Contactez Fresh Lunch pour connaître le menu du jour et passer votre commande.</p></div><a class="btn btn-dark" href="https://wa.me/237699990190?text=Bonjour%20Fresh%20Lunch%2C%20je%20voudrais%20commander." target="_blank" rel="noopener">Commander maintenant ↗</a></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-top">
+        <a class="brand" href="#accueil"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#d7f36a"/><path d="M13 36c0-10.5 8.5-19 19-19s19 8.5 19 19" fill="none" stroke="#183d2c" stroke-width="3.2" stroke-linecap="round"/><path d="M16 38h32c0 8-6.7 13-16 13s-16-5-16-13Z" fill="#ef8b3d"/><path d="M18 34h28M22 29h20" stroke="#183d2c" stroke-width="2.5" stroke-linecap="round"/></svg><span class="brand-name">FRESH LUNCH<span>LE GOÛT DU BONHEUR</span></span></a>
+        <div class="footer-links"><a href="#histoire">Notre maison</a><a href="#menu">La carte</a><a href="#galerie">Galerie</a><a href="#contact">Contact</a><a href="https://www.facebook.com/103335789073548/" target="_blank" rel="noopener">Facebook ↗</a></div>
+      </div>
+      <div class="copyright"><span>© <span id="year"></span> Fresh Lunch. Tous droits réservés.</span><span>Ngoa-Ékélé · Yaoundé · Cameroun</span></div>
+    </div>
+  </footer>
+  <a class="floating-wa" href="https://wa.me/237699990190?text=Bonjour%20Fresh%20Lunch%20!" target="_blank" rel="noopener" aria-label="Contacter Fresh Lunch sur WhatsApp">
+    <svg viewBox="0 0 32 32" width="29" height="29" aria-hidden="true" focusable="false">
+      <path fill="currentColor" d="M16.04 2.67C8.73 2.67 2.78 8.57 2.78 15.84c0 2.34.62 4.62 1.8 6.62L2.67 29.33l7.06-1.85a13.4 13.4 0 0 0 6.3 1.57h.01c7.3 0 13.25-5.9 13.26-13.17a13.05 13.05 0 0 0-3.88-9.32 13.2 13.2 0 0 0-9.38-3.89Zm0 24.15h-.01a11.1 11.1 0 0 1-5.65-1.54l-.4-.24-4.19 1.1 1.12-4.06-.26-.42a10.9 10.9 0 0 1-1.68-5.82c0-6.1 5-11.07 11.08-11.07 2.95 0 5.73 1.15 7.82 3.24a10.97 10.97 0 0 1 3.24 7.81c0 6.1-4.98 11.06-11.07 11.06Zm6.08-8.28c-.33-.16-1.96-.96-2.26-1.07-.3-.11-.52-.16-.74.16-.22.33-.85 1.07-1.04 1.29-.19.22-.38.25-.71.08-.33-.16-1.4-.51-2.67-1.63-.99-.88-1.66-1.97-1.85-2.3-.19-.32-.02-.5.14-.66.15-.15.33-.38.49-.57.16-.19.22-.32.33-.54.11-.22.06-.41-.03-.57-.08-.16-.74-1.78-1.01-2.44-.27-.64-.54-.55-.74-.56h-.63c-.22 0-.57.08-.87.41-.3.32-1.15 1.12-1.15 2.73s1.18 3.17 1.34 3.39c.16.22 2.32 3.53 5.62 4.95.78.34 1.39.54 1.86.69.78.25 1.49.21 2.05.13.63-.09 1.96-.8 2.24-1.57.27-.77.27-1.42.19-1.56-.08-.14-.3-.22-.63-.38Z"/>
+    </svg>
+  </a>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.querySelectorAll('.tab').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+        button.classList.add('active');
+        const filter = button.dataset.filter;
+        document.querySelectorAll('.food-card').forEach(card => {
+          card.classList.toggle('hidden', filter !== 'all' && card.dataset.kind !== filter);
+        });
+      });
+    });
+    document.querySelectorAll('#navLinks a').forEach(link => link.addEventListener('click', () => document.getElementById('navLinks').classList.remove('open')));
+  </script>
+</body>
+</html>
